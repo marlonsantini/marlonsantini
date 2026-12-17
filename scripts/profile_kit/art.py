@@ -147,7 +147,7 @@ def header(theme: Theme) -> str:
              font_weight="700", letter_spacing="-2", font_family=FONT_SANS),
         text(left, 240, content.ROLE, fill=theme.text, font_size=TYPE["lead"],
              font_weight="600", font_family=FONT_SANS),
-        text(left, 292, " · ".join(content.STACK), fill=theme.text_2, font_size=27,
+        text(left, 296, " · ".join(content.STACK), fill=theme.text_2, font_size=30,
              font_family=FONT_SANS),
         el("rect", x=num(left), y="324", width="64", height="5", rx="2.5", fill=theme.accent),
     ]
@@ -212,39 +212,33 @@ def feature(theme: Theme, lang: str) -> str:
 
 
 def compare(theme: Theme, lang: str) -> str:
+    """Two cards, one idea: same architecture, different UI toolkit.
+
+    Kept to three large labels per card so it still reads at phone width;
+    the details live in the README text.
+    """
     c = content.COMPARE
     lc = c[lang]
-    w, h = WIDTH, 500
-    card_w, card_h, top = 520, 316, 24
+    w, h = WIDTH, 380
+    card_w, card_h, top = 500, 330, 24
     xs = (PAD, WIDTH - PAD - card_w)
+    keys = {"left": "LiveData", "right": "StateFlow"}
     parts = []
     for side, x in zip(("left", "right"), xs):
-        data = c[side]
         is_new = side == "right"
-        parts.append(el("rect", x=num(x + 1.5), y=num(top + 1.5), width=num(card_w - 3),
-                        height=num(card_h - 3), rx="18", fill="none",
-                        stroke=theme.accent if is_new else theme.ridge_2, stroke_width="3"))
-        parts.append(text(x + 36, top + 76, data["repo"], fill=theme.text, font_size=46,
-                          font_weight="700", letter_spacing="-0.5", font_family=FONT_SANS))
-        parts.append(text(x + 36, top + 120, lc["right_tag" if is_new else "left_tag"],
-                          fill=theme.accent_text if is_new else theme.text_3, font_size=27,
+        parts.append(el("rect", x=num(x + 2), y=num(top + 2), width=num(card_w - 4),
+                        height=num(card_h - 4), rx="22", fill="none",
+                        stroke=theme.accent if is_new else theme.ridge_2, stroke_width="4"))
+        parts.append(text(x + 44, top + 96, c[side]["repo"], fill=theme.text, font_size=60,
+                          font_weight="700", letter_spacing="-1", font_family=FONT_SANS))
+        parts.append(text(x + 44, top + 164, lc["right_tag" if is_new else "left_tag"],
+                          fill=theme.accent_text if is_new else theme.text_2, font_size=42,
                           font_weight="600", font_family=FONT_SANS))
-        for j, item in enumerate(data["items"]):
-            parts.append(text(x + 36, top + 186 + j * 44, item, fill=theme.text_2, font_size=25,
-                              font_family=FONT_MONO))
+        parts.append(text(x + 44, top + 268, keys[side], fill=theme.text_2, font_size=46,
+                          font_family=FONT_MONO))
     mid = WIDTH / 2
-    parts.append(el("path", d=f"M{num(mid - 20)} {num(top + card_h / 2)}h34m-12 -12 12 12-12 12",
-                    fill="none", stroke=theme.accent, stroke_width="4", stroke_linecap="round",
+    cy = top + card_h / 2
+    parts.append(el("path", d=f"M{num(mid - 34)} {num(cy)}h62m-22 -22 22 22-22 22",
+                    fill="none", stroke=theme.accent, stroke_width="7", stroke_linecap="round",
                     stroke_linejoin="round"))
-    # Shared foundation row
-    y = top + card_h + 70
-    parts.append(text(PAD + 4, y + 10, lc["shared"], fill=theme.text_3, font_size=26,
-                      font_family=FONT_SANS))
-    x = PAD + 150
-    for chip in c["shared"]:
-        cw = 26 + len(chip) * 14.6
-        parts.append(el("rect", x=num(x), y=num(y - 28), width=num(cw), height="52", rx="10",
-                        fill="none", stroke=theme.ridge_2, stroke_width="2"))
-        parts.append(text(x + 13, y + 7, chip, fill=theme.text_2, font_size=24, font_family=FONT_MONO))
-        x += cw + 16
     return document(w, h, "".join(parts), title=lc["alt"])

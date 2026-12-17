@@ -59,28 +59,15 @@ FEATURE = {
 COMPARE = {
     "left": {"repo": "OverGuide", "items": ("Fragment", "RecyclerView.Adapter", "LiveData")},
     "right": {"repo": "ValoGuide", "items": ("@Composable", "collectAsStateWithLifecycle", "StateFlow")},
-    "shared": ("Koin", "Repository", "feature/{data,di,ui}"),
     "en": {
         "left_tag": "Views",
         "right_tag": "Compose · 2026",
-        "shared": "kept",
-        "alt": (
-            "Comparison between two of my public repositories. OverGuide uses Fragment, "
-            "RecyclerView adapters and LiveData. ValoGuide, after its 2026 migration, uses "
-            "composables, collectAsStateWithLifecycle and StateFlow. Both keep Koin, "
-            "repositories and the same feature packages."
-        ),
+        "alt": "Two of my public repositories side by side: OverGuide, on Views with LiveData, and ValoGuide, on Compose since 2026 with StateFlow.",
     },
     "pt-BR": {
         "left_tag": "Views",
         "right_tag": "Compose · 2026",
-        "shared": "mantido",
-        "alt": (
-            "Comparação entre dois repositórios públicos meus. O OverGuide usa Fragment, "
-            "adapters de RecyclerView e LiveData. O ValoGuide, depois da migração de 2026, usa "
-            "composables, collectAsStateWithLifecycle e StateFlow. Os dois mantêm Koin, "
-            "repositórios e os mesmos pacotes por funcionalidade."
-        ),
+        "alt": "Dois repositórios públicos meus lado a lado: OverGuide, em Views com LiveData, e ValoGuide, em Compose desde 2026 com StateFlow.",
     },
 }
 

@@ -32,6 +32,11 @@ def fmt_int(n: int, lang: str) -> str:
     return s if lang == "en" else s.replace(",", ".")
 
 
+def fmt_pct(pct: float, lang: str) -> str:
+    s = "<0.1%" if 0 < pct < 0.05 else f"{pct:.1f}%"
+    return s if lang == "en" else s.replace(".", ",")
+
+
 def _shade(hex_color: str, factor: float) -> str:
     h = hex_color.lstrip("#")
     rgb = [int(h[i : i + 2], 16) for i in (0, 2, 4)]
@@ -234,18 +239,14 @@ def languages_chart(langs: Languages, theme: Theme, lang: str, top_n: int = 6) -
     for i, (name, size) in enumerate(rows):
         cx = bar_x + (i % 2) * col_w
         cy = bar_y + 70 + (i // 2) * 42
-        pct = 100 * size / total
-        pct_s = f"{pct:.1f}%" if lang == "en" else f"{pct:.1f}%".replace(".", ",")
+        pct_s = fmt_pct(100 * size / total, lang)
         parts.append(el("rect", x=num(cx), y=num(cy - 15), width="16", height="16", rx="4",
                         fill=palette[i % len(palette)]))
         parts.append(text(cx + 28, cy, name, fill=theme.text, font_size=23, font_family=FONT_SANS))
         parts.append(text(cx + col_w - 40, cy, pct_s, fill=theme.text_2, font_size=23,
                           text_anchor="end", font_family=FONT_SANS))
     height = bar_y + 70 + ((len(rows) + 1) // 2) * 42 + 10
-    desc = ", ".join(
-        f"{n} {100 * b / total:.1f}%" if lang == "en" else f"{n} {100 * b / total:.1f}%".replace(".", ",")
-        for n, b in rows
-    )
+    desc = ", ".join(f"{n} {fmt_pct(100 * b / total, lang)}" for n, b in rows)
     return document(WIDTH, height, "".join(parts), title=labels["langs_title"], desc=desc)
 
 

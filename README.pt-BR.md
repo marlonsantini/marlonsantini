@@ -28,7 +28,7 @@ Sou Marlon Santini, Senior Android Engineer, em Recife. Trabalho com Android des
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/views-to-compose-dark-pt-BR.svg">
-  <img src="assets/editorial/views-to-compose-light-pt-BR.svg" width="100%" alt="Comparação entre dois repositórios públicos meus. O OverGuide usa Fragment, adapters de RecyclerView e LiveData. O ValoGuide, depois da migração de 2026, usa composables, collectAsStateWithLifecycle e StateFlow. Os dois mantêm Koin, repositórios e os mesmos pacotes por funcionalidade.">
+  <img src="assets/editorial/views-to-compose-light-pt-BR.svg" width="100%" alt="Dois repositórios públicos meus lado a lado: OverGuide, em Views com LiveData, e ValoGuide, em Compose desde 2026 com StateFlow.">
 </picture>
 
 ### [ValoGuide](https://github.com/marlonsantini/ValoGuide): de Views para Compose
