@@ -1,4 +1,5 @@
-"""Checks on the editorial art and on how the READMEs use it (Missão 06)."""
+"""Checks on the editorial art and on how the READMEs use it (Missões 06 e 07)."""
+import dataclasses
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -6,7 +7,7 @@ import xml.etree.ElementTree as ET
 from tests.helpers import FIXTURES, ROOT
 
 import build_editorial
-from profile_kit import art, charts, content, data
+from profile_kit import art, charts, content, data, dynamic
 from profile_kit.theme import LIGHT, THEMES, contrast
 from profile_kit.validate import svg_problems
 
@@ -128,6 +129,58 @@ class ReadmeLayoutTest(unittest.TestCase):
             self.assertIn("2026", section)
             self.assertNotIn("OverGuide", section)
             self.assertIn("e2cc9ef98581e691d807950aa2a651a2a6bc2e41", section)
+
+
+    def test_valoguide_filter_sentence(self):
+        self.assertIn("Tap the selected role again to clear the filter.", self.docs["en"])
+        self.assertIn("Toque novamente na função selecionada para limpar o filtro.", self.docs["pt-BR"])
+
+    def test_pipocaclub_art_is_capped_on_desktop_only(self):
+        # A fixed width shrinks the art in the 846 px desktop column; GitHub's max-width: 100%
+        # keeps it at the full column on phones, where the column is narrower than 640 px.
+        for lang, md in self.docs.items():
+            with self.subTest(lang=lang):
+                self.assertRegex(md, rf'<img src="assets/editorial/pipocaclub-light-{lang}.svg" width="640"')
+        desktop_column, header_w, feature_w = 846, 1200, 1200
+        name_px = 128 * desktop_column / header_w
+        episode_px = art.EPISODE_TYPE * 640 / feature_w
+        self.assertLessEqual(episode_px, name_px)
+        self.assertGreaterEqual(art.EPISODE_TYPE * 294 / feature_w, 2 * 14)   # still large at 360 px
+
+    def test_no_repeated_deep_link(self):
+        for lang, md in self.docs.items():
+            with self.subTest(lang=lang):
+                self.assertEqual(md.count("pipocaclub#arquitetura"), 1)
+
+
+class ActivityBlockTest(unittest.TestCase):
+    """Missão 07: summary as text above the chart, method in <details>, full-size links."""
+
+    def setUp(self):
+        raw = (FIXTURES / "calendar_sparse.json").read_text(encoding="utf-8")
+        cal = data.calendar_from_json(raw)
+        # readme_block refuses synthetic data; build the same calendar marked as real, in memory only.
+        self.cal = dataclasses.replace(cal, synthetic=False)
+
+    def test_layout(self):
+        for lang in content.LANGS:
+            with self.subTest(lang=lang):
+                block = dynamic.readme_block(lang, self.cal, None)
+                summary = charts.summary_sentence(self.cal, lang)
+                chart = block.index("contributions-3d-light")
+                details = block.index("<details>")
+                self.assertLess(block.index(summary), chart)
+                self.assertLess(chart, details)
+                note = dynamic._TEXT[lang]["note"]
+                self.assertGreater(block.index(note), details)
+                for theme in THEMES:
+                    self.assertIn(f"(assets/dynamic/contributions-3d-{theme.name}-{lang}.svg)", block)
+                self.assertNotIn("below", block)
+                self.assertNotIn("abaixo", block)
+
+    def test_synthetic_data_is_still_refused(self):
+        raw = (FIXTURES / "calendar_sparse.json").read_text(encoding="utf-8")
+        self.assertEqual(dynamic.readme_block("en", data.calendar_from_json(raw), None), "")
 
 
 class SparseCalendarTest(unittest.TestCase):
