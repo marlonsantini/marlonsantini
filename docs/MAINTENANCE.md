@@ -99,6 +99,8 @@ São 52 semanas completas, de domingo a sábado, terminando no último sábado e
 
 O README entregue não tem seção de atividade: o bloco entre os marcadores está vazio. Na primeira execução com calendário válido, o `publish` grava `assets/dynamic/` e preenche o bloco nos dois idiomas. Dados sintéticos nunca são aceitos pelo `apply` nem pelo `check`.
 
+Ordem do bloco: o resumo em texto vem antes do gráfico 3D, logo abaixo há links para abrir o SVG em tamanho original (tema escuro e claro) e a explicação de como o total é contado fica no `<details>`, junto do calendário plano e das linguagens. Em telas de 360 a 390 px os rótulos internos do gráfico ficam com cerca de 5 px; por isso tudo o que importa (período, total, dia mais ativo e sequência) está no texto, e o link de tamanho original permite ampliar.
+
 ## Recuperar o último estado bom
 
 1. Falha de coleta ou dado inválido: nada é trocado. Os arquivos atuais continuam valendo; veja o aviso no log do job.
