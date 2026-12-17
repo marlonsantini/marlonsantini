@@ -1,0 +1,43 @@
+# Read-only rehearsal of the data collection, for pull requests.
+# It fetches the real calendar with the workflow token, compares it day by day
+# with the public calendar page a logged-out visitor sees, renders the charts
+# in a temporary folder and writes a summary. It commits nothing, uploads
+# nothing and never asks for more than `contents: read`.
+name: Profile data check
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/profile-data*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-data-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -t . -v
+
+      - name: Verify against the public calendar (read-only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python3 scripts/build_dynamic.py verify --login "$PROFILE_LOGIN"
+
+      - name: Confirm nothing in the checkout changed
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
