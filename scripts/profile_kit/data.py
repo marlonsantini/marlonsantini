@@ -141,15 +141,24 @@ def summarize(cal: Calendar) -> Summary:
 # --- JSON round trip (committed alongside the SVGs so charts can be re-rendered) ---
 
 def calendar_to_json(cal: Calendar) -> str:
-    payload = {
+    """Stable JSON with one day per line, so daily diffs stay small and readable."""
+    head = {
         "kind": "contribution-calendar",
-        "source": "GitHub GraphQL API, user.contributionsCollection.contributionCalendar",
+        "source": ("SYNTHETIC fixture for tests and labelled local previews" if cal.synthetic
+                   else "GitHub GraphQL API, user.contributionsCollection.contributionCalendar"),
         "start": cal.start.isoformat(),
         "end": cal.end.isoformat(),
         "synthetic": cal.synthetic,
-        "days": [[d.date.isoformat(), d.count] for d in cal.days],
     }
-    return json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    lines = ["{"]
+    for key in sorted(head):
+        lines.append(f" {json.dumps(key)}: {json.dumps(head[key], ensure_ascii=False)},")
+    lines.append(' "days": [')
+    rows = [f'  ["{d.date.isoformat()}", {d.count}]' for d in cal.days]
+    lines.append(",\n".join(rows))
+    lines.append(" ]")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
 
 
 def calendar_from_json(raw: str) -> Calendar:

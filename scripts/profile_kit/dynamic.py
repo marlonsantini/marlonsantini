@@ -75,6 +75,8 @@ _TEXT = {
         "note": ("Contributions visible on my public GitHub calendar: commits, pull requests, issues "
                  "and reviews counted by GitHub, not commits alone. Updated daily from the official API."),
         "more": "Flat calendar and languages in public code",
+        "view_3d": "3D view, summarized below",
+        "view_2d": "flat view",
         "langs_note": ("Bytes of code in my own public repositories as reported by GitHub. "
                        "It describes public code, not experience or time spent."),
     },
@@ -83,6 +85,8 @@ _TEXT = {
         "note": ("Contribuições visíveis no meu calendário público do GitHub: commits, pull requests, issues "
                  "e revisões contados pelo GitHub, não só commits. Atualizado diariamente pela API oficial."),
         "more": "Calendário plano e linguagens no código público",
+        "view_3d": "vista 3D, resumida abaixo",
+        "view_2d": "vista plana",
         "langs_note": ("Bytes de código nos meus repositórios públicos próprios, como o GitHub informa. "
                        "Descreve código público, não experiência nem tempo de trabalho."),
     },
@@ -108,10 +112,11 @@ def readme_block(lang: str, cal: Calendar | None, langs: Languages | None) -> st
     t = _TEXT[lang]
     labels = content.CHARTS[lang]
     summary = charts.summary_sentence(cal, lang)
+    period = f"{charts.fmt_date(cal.start, lang)} – {charts.fmt_date(cal.end, lang)}"
     lines = [
         t["heading"],
         "",
-        _picture("contributions-3d", lang, f"{labels['calendar_title']}. {summary}"),
+        _picture("contributions-3d", lang, f"{labels['calendar_title']}, {t['view_3d']}: {period}."),
         "",
         summary,
         "",
@@ -120,7 +125,7 @@ def readme_block(lang: str, cal: Calendar | None, langs: Languages | None) -> st
         "<details>",
         f"<summary>{t['more']}</summary>",
         "",
-        _picture("contributions-2d", lang, f"{labels['calendar_title']}. {summary}"),
+        _picture("contributions-2d", lang, f"{labels['calendar_title']}, {t['view_2d']}: {period}."),
         "",
     ]
     if langs is not None and not langs.synthetic:
