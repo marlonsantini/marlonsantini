@@ -1,0 +1,39 @@
+{
+ "bytes": [
+  [
+   "Kotlin",
+   412000
+  ],
+  [
+   "JavaScript",
+   38000
+  ],
+  [
+   "HTML",
+   9100
+  ],
+  [
+   "Java",
+   4200
+  ],
+  [
+   "EJS",
+   3000
+  ],
+  [
+   "CSS",
+   1200
+  ],
+  [
+   "Shell",
+   300
+  ]
+ ],
+ "excluded": [
+  "marlonsantini (profile repository)"
+ ],
+ "kind": "public-languages",
+ "repo_count": 8,
+ "source": "SYNTHETIC fixture for tests",
+ "synthetic": true
+}
