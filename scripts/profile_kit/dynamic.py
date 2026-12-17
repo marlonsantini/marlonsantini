@@ -72,25 +72,32 @@ def allowed_paths() -> set[str]:
 _TEXT = {
     "en": {
         "heading": "## GitHub activity",
-        "note": ("Contributions visible on my public GitHub calendar: commits, pull requests, issues "
-                 "and reviews counted by GitHub, not commits alone. The period is 52 complete weeks, so the "
-                 "total can differ from GitHub's last-year figure. When private contributions are enabled in "
-                 "the profile settings, GitHub includes them as anonymous counts. Updated daily from the official API."),
-        "more": "Flat calendar and languages in public code",
-        "view_3d": "3D view, summarized below",
+        "note": ("The total covers everything my public GitHub calendar shows, not commits alone. The period "
+                 "is 52 complete weeks, Sunday to Saturday, so it can differ from GitHub's last-year figure. "
+                 "When private contributions are enabled in the profile settings, GitHub includes them as "
+                 "anonymous counts. The data comes from GitHub's official API."),
+        "lead": "Counted by GitHub: commits, pull requests, issues and reviews. Updated daily.",
+        "more": "How it is counted, flat calendar and languages",
+        "full": "Full-size chart",
+        "dark": "dark theme",
+        "light": "light theme",
+        "view_3d": "3D view",
         "view_2d": "flat view",
         "langs_note": ("Bytes of code in my own public repositories as reported by GitHub. "
                        "It describes public code, not experience or time spent."),
     },
     "pt-BR": {
         "heading": "## Atividade no GitHub",
-        "note": ("Contribuições visíveis no meu calendário público do GitHub: commits, pull requests, issues "
-                 "e revisões contados pelo GitHub, não só commits. O período tem 52 semanas completas, por isso o total "
-                 "pode diferir do número do último ano mostrado pelo GitHub. Quando as contribuições privadas estão ativadas "
-                 "nas configurações do perfil, o GitHub as inclui como contagem anônima. Atualizado "
-                 "diariamente pela API oficial."),
-        "more": "Calendário plano e linguagens no código público",
-        "view_3d": "vista 3D, resumida abaixo",
+        "note": ("O total cobre tudo o que o meu calendário público do GitHub mostra, não só commits. O período "
+                 "tem 52 semanas completas, de domingo a sábado, por isso pode diferir do número do último ano "
+                 "mostrado pelo GitHub. Quando as contribuições privadas estão ativadas nas configurações do perfil, "
+                 "o GitHub as inclui como contagem anônima. Os dados vêm da API oficial do GitHub."),
+        "lead": "Contadas pelo GitHub: commits, pull requests, issues e revisões. Atualizadas diariamente.",
+        "more": "Como é contado, calendário plano e linguagens",
+        "full": "Gráfico em tamanho original",
+        "dark": "tema escuro",
+        "light": "tema claro",
+        "view_3d": "vista 3D",
         "view_2d": "vista plana",
         "langs_note": ("Bytes de código nos meus repositórios públicos próprios, como o GitHub informa. "
                        "Descreve código público, não experiência nem tempo de trabalho."),
@@ -118,17 +125,23 @@ def readme_block(lang: str, cal: Calendar | None, langs: Languages | None) -> st
     labels = content.CHARTS[lang]
     summary = charts.summary_sentence(cal, lang)
     period = f"{charts.fmt_date(cal.start, lang)} – {charts.fmt_date(cal.end, lang)}"
+    full = (f"<sub>{t['full']}: [{t['dark']}]({DYNAMIC_DIR.as_posix()}/contributions-3d-dark-{lang}.svg) · "
+            f"[{t['light']}]({DYNAMIC_DIR.as_posix()}/contributions-3d-light-{lang}.svg)</sub>")
     lines = [
         t["heading"],
         "",
-        _picture("contributions-3d", lang, f"{labels['calendar_title']}, {t['view_3d']}: {period}."),
-        "",
         summary,
         "",
-        f"<sub>{t['note']}</sub>",
+        f"<sub>{t['lead']}</sub>",
+        "",
+        _picture("contributions-3d", lang, f"{labels['calendar_title']}, {t['view_3d']}: {period}."),
+        "",
+        full,
         "",
         "<details>",
         f"<summary>{t['more']}</summary>",
+        "",
+        f"<sub>{t['note']}</sub>",
         "",
         _picture("contributions-2d", lang, f"{labels['calendar_title']}, {t['view_2d']}: {period}."),
         "",
