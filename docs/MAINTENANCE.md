@@ -9,7 +9,7 @@ Este repositório gera o perfil do GitHub com scripts Python pequenos, só com a
 | `README.md`, `README.pt-BR.md` | Texto do perfil, escrito à mão. Entre `<!-- activity:start -->` e `<!-- activity:end -->` fica o bloco gerado. |
 | `scripts/profile_kit/content.py` | Textos curtos das imagens e textos alternativos, nos dois idiomas, com as fontes de cada fato. |
 | `scripts/profile_kit/theme.py` | Paleta, fontes de sistema, tamanhos e duração da animação. |
-| `scripts/profile_kit/art.py` | Desenho do cabeçalho, da peça do PipocaClub e do card Views → Compose. |
+| `scripts/profile_kit/art.py` | Desenho do cabeçalho (animado e estático, para movimento reduzido) e da peça do PipocaClub. Nenhum texto das artes fica abaixo de `MIN_TYPE` (58 unidades, cerca de 14 px numa tela de 360 px). |
 | `scripts/profile_kit/charts.py` | Calendário 3D, calendário plano, linguagens e o resumo em texto. |
 | `scripts/profile_kit/collect.py` | Leitura da API oficial do GitHub (somente leitura). |
 | `scripts/profile_kit/data.py` | Tipos, validação, janela de datas e resumo. |
@@ -89,7 +89,7 @@ Se o GraphQL recusar o token do workflow, o job falha com a mensagem e nada é g
 
 O gerador usa só a agregação diária que o próprio GitHub publica no calendário do perfil. Se a opção “Private contributions” estiver ligada nas configurações, essa agregação já inclui contribuições privadas como contagem anônima; se estiver desligada, não inclui. O gerador não tenta separar públicas de privadas, não estima uma a partir da outra e não busca nomes, repositórios ou detalhes privados.
 
-A API de eventos públicos (`/users/<login>/events/public`) **não** serve para isso. Ela cobre só eventos públicos dos últimos 90 dias, no máximo 300 eventos (3 páginas), sem garantia de que todo evento apareça e com atraso de minutos a horas. Também não corresponde às regras de contagem do calendário: commits feitos por outra pessoa, commits fora da branch padrão e repositórios bifurcados seguem regras próprias.
+A API de eventos públicos (`/users/<login>/events/public`) **não** serve para isso e não é usada em nenhum cálculo. Pela [documentação](https://docs.github.com/en/rest/activity/events), ela traz no máximo 300 eventos dos últimos 30 dias, não é feita para uso em tempo real e pode atrasar de 30 s a 6 h. Também não corresponde às regras de contagem do calendário: commits feitos por outra pessoa, commits fora da branch padrão e repositórios bifurcados seguem regras próprias.
 
 ### Janela do calendário
 
