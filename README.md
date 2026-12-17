@@ -19,7 +19,7 @@ Watching three shows at once? PipocaClub keeps track of your next episode and le
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/pipocaclub-dark-en.svg">
-  <img src="assets/editorial/pipocaclub-light-en.svg" width="100%" alt="Illustration: up next, season 2 episode 6. Five of ten episodes are watched.">
+  <img src="assets/editorial/pipocaclub-light-en.svg" width="640" alt="Illustration: up next, season 2 episode 6. Five of ten episodes are watched.">
 </picture>
 
 **Architecture.** I use Kotlin Multiplatform for data models, networking with Ktor, caching and repository contracts. On Android, the Compose UI reads from Room as the local cache syncs with Firestore. [Architecture notes](https://fingerfire.com.br/en/projects/pipocaclub#arquitetura)
@@ -28,7 +28,7 @@ Watching three shows at once? PipocaClub keeps track of your next episode and le
 
 ### [ValoGuide](https://github.com/marlonsantini/ValoGuide)
 
-I migrated this Valorant guide from Views to Compose in 2026. Tap the same role twice and the filter clears. The ViewModel stores the selected role, and the screen state derives the visible agents from the full list.
+I migrated this Valorant guide from Views to Compose in 2026. Tap the selected role again to clear the filter. The ViewModel stores the selected role, and the screen state derives the visible agents from the full list.
 
 - **2023:** Fragments, ViewBinding and LiveData.
 - **2026:** Compose and StateFlow.
@@ -46,7 +46,7 @@ In this Overwatch guide, a Fragment observes LiveData from the ViewModel. The co
 
 ## How I work
 
-- **Data integrity.** I test database migrations, account switching and watch progress sync in PipocaClub. [Testing notes](https://fingerfire.com.br/en/projects/pipocaclub#arquitetura)
+- **Data integrity.** I test database migrations, account switching and watch progress sync in PipocaClub.
 - **Release checks.** I use automated tests, lint and an R8 release build before publishing with Fastlane.
 - **Profile automation.** Python scripts generate the artwork. The workflow separates data collection from publishing. [Workflow](.github/workflows/profile-data.yml) · [Tests](tests)
 
@@ -55,6 +55,6 @@ In this Overwatch guide, a Fragment observes LiveData from the ViewModel. The co
 
 ## Contact
 
-**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Professional page](https://fingerfire.com.br/en/marlon)**
+**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Portfolio](https://fingerfire.com.br/en/marlon)**
 
 <sub>Art and charts are generated in this repository by [`scripts/`](scripts). How to update them: [docs/MAINTENANCE.md](docs/MAINTENANCE.md).</sub>

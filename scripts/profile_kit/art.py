@@ -143,6 +143,9 @@ LIGHT_STYLE = (
 # Smallest type allowed in the editorial art. GitHub scales images to the
 # README column: about 294 px wide on a 360 px phone, so 58 units ≈ 14 px.
 MIN_TYPE = 58
+# The next-episode figure is no larger than the header name once the art is capped at 640 px on desktop:
+# 168 / 1200 x 640 = 89.6 px, while the name renders at about 90 px in the 846 px column.
+EPISODE_TYPE = 168
 
 
 def header(theme: Theme, animated: bool = True) -> str:
@@ -181,8 +184,8 @@ def feature(theme: Theme, lang: str) -> str:
     parts = [
         text(left, 96, c["kicker"], fill=theme.accent_text, font_size=MIN_TYPE, font_weight="700",
              letter_spacing="3", font_family=FONT_SANS),
-        text(left - 6, 334, c["episode"], fill=theme.text, font_size=220, font_weight="700",
-             letter_spacing="-6", font_family=FONT_SANS),
+        text(left - 6, 334, c["episode"], fill=theme.text, font_size=EPISODE_TYPE, font_weight="700",
+             letter_spacing="-5", font_family=FONT_SANS),
     ]
     total, watched = 10, 5
     gap = 10

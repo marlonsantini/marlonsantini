@@ -19,7 +19,7 @@ Está acompanhando três séries ao mesmo tempo? O PipocaClub mostra qual episó
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/pipocaclub-dark-pt-BR.svg">
-  <img src="assets/editorial/pipocaclub-light-pt-BR.svg" width="100%" alt="Ilustração: próximo episódio, temporada 2, episódio 6. Cinco de dez episódios foram vistos.">
+  <img src="assets/editorial/pipocaclub-light-pt-BR.svg" width="640" alt="Ilustração: próximo episódio, temporada 2, episódio 6. Cinco de dez episódios foram vistos.">
 </picture>
 
 **Arquitetura.** Uso Kotlin Multiplatform para modelos de dados, comunicação com a API via Ktor, cache e contratos de repositório. No Android, a interface em Compose lê os dados do Room, que funciona como cache local dos dados do Firestore. [Notas de arquitetura](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
@@ -28,7 +28,7 @@ Está acompanhando três séries ao mesmo tempo? O PipocaClub mostra qual episó
 
 ### [ValoGuide](https://github.com/marlonsantini/ValoGuide)
 
-Em 2026, migrei este guia de Valorant de Views para Compose. Toque duas vezes na mesma função e o filtro é removido. O ViewModel guarda a função selecionada e o estado da tela calcula quais agentes exibir a partir da lista completa.
+Em 2026, migrei este guia de Valorant de Views para Compose. Toque novamente na função selecionada para limpar o filtro. O ViewModel guarda a função selecionada e o estado da tela calcula quais agentes exibir a partir da lista completa.
 
 - **2023:** Fragments, ViewBinding e LiveData.
 - **2026:** Compose e StateFlow.
@@ -46,8 +46,8 @@ Neste guia de Overwatch, um Fragment observa o LiveData do ViewModel. O código 
 
 ## Como trabalho
 
-- **Integridade dos dados.** No PipocaClub, testo migrações do banco, troca de conta e sincronização do progresso. [Notas sobre testes](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
-- **Antes de publicar.** Verifico os testes automatizados, o lint e a compilação de release com R8 antes de publicar com Fastlane.
+- **Integridade dos dados.** No PipocaClub, testo migrações do banco, troca de conta e sincronização do progresso.
+- **Verificações de release.** Rodo testes automatizados, lint e a compilação de release com R8 antes de publicar com Fastlane.
 - **Automação do perfil.** Scripts em Python geram as artes. O workflow separa a coleta de dados da publicação. [Workflow](.github/workflows/profile-data.yml) · [Testes](tests)
 
 <!-- activity:start -->
@@ -55,6 +55,6 @@ Neste guia de Overwatch, um Fragment observa o LiveData do ViewModel. O código 
 
 ## Contato
 
-**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Página profissional](https://fingerfire.com.br/marlon)**
+**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Portfólio](https://fingerfire.com.br/marlon)**
 
 <sub>As artes e os gráficos são gerados neste repositório pelos [`scripts/`](scripts). Como atualizar: [docs/MAINTENANCE.md](docs/MAINTENANCE.md).</sub>
