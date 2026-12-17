@@ -1,4 +1,4 @@
-"""Editorial art: header, PipocaClub feature and the Views → Compose card.
+"""Editorial art: the header and the PipocaClub feature.
 
 Concept: a fingerprint that catches fire. Ridges nest around a core and pull
 upward into a flame tip. One amber light runs along three ridges once and
@@ -63,7 +63,8 @@ def _ridge_points(k: float, cx: float, tip_y: float, core_y: float, base_y: floa
     return pts
 
 
-def fingerprint_flame(theme: Theme, cx: float, tip_y: float, base_y: float, half_w: float) -> str:
+def fingerprint_flame(theme: Theme, cx: float, tip_y: float, base_y: float, half_w: float,
+                      with_light: bool = True) -> str:
     core_y = tip_y + (base_y - tip_y) * 0.62
     ridges = 15
     shapes: list[str] = []
@@ -91,7 +92,7 @@ def fingerprint_flame(theme: Theme, cx: float, tip_y: float, base_y: float, half
                 stroke_dasharray=_dash_pattern(101 + i),
             )
         )
-        if i in light_ridges:
+        if with_light and i in light_ridges:
             delay = LIGHT_DELAY + light_ridges[i]
             lights.append(
                 el(
@@ -127,7 +128,8 @@ def fingerprint_flame(theme: Theme, cx: float, tip_y: float, base_y: float, half
                 stroke_dasharray=_dash_pattern(301 + j),
             )
         )
-    return el("g", "".join(arches + shapes)) + el("g", "".join(lights))
+    drawing = el("g", "".join(arches + shapes))
+    return drawing + el("g", "".join(lights)) if lights else drawing
 
 
 LIGHT_STYLE = (
@@ -138,107 +140,72 @@ LIGHT_STYLE = (
 )
 
 
-def header(theme: Theme) -> str:
-    w, h = WIDTH, 400
+# Smallest type allowed in the editorial art. GitHub scales images to the
+# README column: about 294 px wide on a 360 px phone, so 58 units ≈ 14 px.
+MIN_TYPE = 58
+
+
+def header(theme: Theme, animated: bool = True) -> str:
+    """Name and the fingerprint flame. Role and stack live in the README text.
+
+    The static variant is the same drawing without the travelling light; the
+    README serves it to readers who ask the system for reduced motion.
+    """
+    w, h = WIDTH, 340
     left = PAD + 8
+    first, last = content.NAME.split(" ", 1)
+    flame = fingerprint_flame(theme, cx=900, tip_y=22, base_y=236, half_w=140, with_light=animated)
     body = [
-        fingerprint_flame(theme, cx=940, tip_y=30, base_y=300, half_w=150),
-        text(left, 176, content.NAME, fill=theme.text, font_size=TYPE["display"] - 8,
-             font_weight="700", letter_spacing="-2", font_family=FONT_SANS),
-        text(left, 240, content.ROLE, fill=theme.text, font_size=TYPE["lead"],
-             font_weight="600", font_family=FONT_SANS),
-        text(left, 296, " · ".join(content.STACK), fill=theme.text_2, font_size=30,
-             font_family=FONT_SANS),
-        el("rect", x=num(left), y="324", width="64", height="5", rx="2.5", fill=theme.accent),
+        flame,
+        text(left, 150, first, fill=theme.text, font_size=128, font_weight="700",
+             letter_spacing="-3", font_family=FONT_SANS),
+        text(left, 272, last, fill=theme.text, font_size=128, font_weight="700",
+             letter_spacing="-3", font_family=FONT_SANS),
+        el("rect", x=num(left + 4), y="300", width="72", height="8", rx="4", fill=theme.accent),
     ]
     return document(
         w, h, "".join(body),
-        title=f"{content.NAME}, {content.ROLE}",
-        desc=" · ".join(content.STACK),
-        style=LIGHT_STYLE,
+        title=content.HEADER["title"],
+        desc=content.HEADER["desc"],
+        style=LIGHT_STYLE if animated else None,
     )
 
 
 def feature(theme: Theme, lang: str) -> str:
+    """PipocaClub answers one question: which episode is next."""
     c = content.FEATURE[lang]
-    w, h = WIDTH, 560
+    w, h = WIDTH, 380
     left = PAD + 8
-    tile_w, gap, tile_h, tile_y = 92, 14.4, 120, 330
+    right = WIDTH - PAD - 8
+    col = 660
     parts = [
-        text(left, 92, c["kicker"], fill=theme.accent_text, font_size=22, font_weight="700",
-             letter_spacing="4", font_family=FONT_SANS),
-        text(left, 190, c["question"], fill=theme.text, font_size=76, font_weight="700",
-             letter_spacing="-1.5", font_family=FONT_SANS),
-        text(left, 296, c["season"], fill=theme.text_2, font_size=28, font_family=FONT_SANS),
+        text(left, 96, c["kicker"], fill=theme.accent_text, font_size=MIN_TYPE, font_weight="700",
+             letter_spacing="3", font_family=FONT_SANS),
+        text(left - 6, 334, c["episode"], fill=theme.text, font_size=220, font_weight="700",
+             letter_spacing="-6", font_family=FONT_SANS),
     ]
-    watched, nxt = 5, 6
+    total, watched = 10, 5
+    gap = 10
+    seg = (right - col - gap * (total - 1)) / total
     on_accent = theme.page if theme.name == "dark" else "#ffffff"
-    for i in range(10):
-        ep = i + 1
-        x = left + i * (tile_w + gap)
-        label = f"E{ep}"
-        if ep <= watched:
-            parts.append(el("rect", x=num(x), y=num(tile_y), width=num(tile_w), height=num(tile_h),
-                            rx="14", fill=theme.accent))
-            parts.append(text(x + tile_w / 2, tile_y + 58, label, fill=on_accent, font_size=32,
-                              font_weight="700", text_anchor="middle", font_family=FONT_SANS))
-            # check mark
-            cx, cy = x + tile_w / 2, tile_y + 88
-            parts.append(el("path", d=f"M{num(cx - 11)} {num(cy)}l8 8 15-16", fill="none",
+    top, seg_h = 196, 64
+    for i in range(total):
+        x = col + i * (seg + gap)
+        if i < watched:
+            parts.append(el("rect", x=num(x), y=num(top), width=num(seg), height=num(seg_h), rx="8",
+                            fill=theme.accent))
+            cx, cy = x + seg / 2, top + seg_h / 2
+            parts.append(el("path", d=f"M{num(cx - 9)} {num(cy + 1)}l6 6 12-13", fill="none",
                             stroke=on_accent, stroke_width="4", stroke_linecap="round",
                             stroke_linejoin="round"))
-        elif ep == nxt:
-            parts.append(el("rect", x=num(x + 2), y=num(tile_y + 2), width=num(tile_w - 4),
-                            height=num(tile_h - 4), rx="13", fill="none", stroke=theme.accent,
-                            stroke_width="4"))
-            parts.append(text(x + tile_w / 2, tile_y + 72, label, fill=theme.text, font_size=34,
-                              font_weight="700", text_anchor="middle", font_family=FONT_SANS))
-            parts.append(text(x + tile_w / 2, 296, c["next"], fill=theme.accent_text, font_size=26,
-                              font_weight="600", text_anchor="middle", font_family=FONT_SANS))
-            parts.append(el("path", d=f"M{num(x + tile_w / 2)} 306v14", stroke=theme.accent,
-                            stroke_width="3", stroke_linecap="round"))
+        elif i == watched:
+            parts.append(el("rect", x=num(x + 2.5), y=num(top - 18), width=num(seg - 5),
+                            height=num(seg_h + 36), rx="9", fill="none", stroke=theme.accent,
+                            stroke_width="5"))
         else:
-            parts.append(el("rect", x=num(x + 1.5), y=num(tile_y + 1.5), width=num(tile_w - 3),
-                            height=num(tile_h - 3), rx="13.5", fill="none", stroke=theme.ridge_2,
+            parts.append(el("rect", x=num(x + 1.5), y=num(top + 1.5), width=num(seg - 3),
+                            height=num(seg_h - 3), rx="7", fill="none", stroke=theme.ridge_2,
                             stroke_width="3"))
-            parts.append(text(x + tile_w / 2, tile_y + 72, label, fill=theme.text_3, font_size=32,
-                              font_weight="600", text_anchor="middle", font_family=FONT_SANS))
-    track_w = 10 * tile_w + 9 * gap
-    parts.append(el("rect", x=num(left), y="482", width=num(track_w), height="8", rx="4", fill=theme.line))
-    parts.append(el("rect", x=num(left), y="482", width=num(5 * (tile_w + gap) - gap / 2), height="8",
-                    rx="4", fill=theme.accent))
-    parts.append(text(left, 534, c["seen"], fill=theme.text_2, font_size=26, font_family=FONT_SANS))
+    parts.append(text(col, 334, c["progress"], fill=theme.text_2, font_size=MIN_TYPE,
+                      font_family=FONT_SANS))
     return document(w, h, "".join(parts), title=c["alt"])
-
-
-def compare(theme: Theme, lang: str) -> str:
-    """Two cards, one idea: same architecture, different UI toolkit.
-
-    Kept to three large labels per card so it still reads at phone width;
-    the details live in the README text.
-    """
-    c = content.COMPARE
-    lc = c[lang]
-    w, h = WIDTH, 380
-    card_w, card_h, top = 500, 330, 24
-    xs = (PAD, WIDTH - PAD - card_w)
-    keys = {"left": "LiveData", "right": "StateFlow"}
-    parts = []
-    for side, x in zip(("left", "right"), xs):
-        is_new = side == "right"
-        parts.append(el("rect", x=num(x + 2), y=num(top + 2), width=num(card_w - 4),
-                        height=num(card_h - 4), rx="22", fill="none",
-                        stroke=theme.accent if is_new else theme.ridge_2, stroke_width="4"))
-        parts.append(text(x + 44, top + 96, c[side]["repo"], fill=theme.text, font_size=60,
-                          font_weight="700", letter_spacing="-1", font_family=FONT_SANS))
-        parts.append(text(x + 44, top + 164, lc["right_tag" if is_new else "left_tag"],
-                          fill=theme.accent_text if is_new else theme.text_2, font_size=42,
-                          font_weight="600", font_family=FONT_SANS))
-        parts.append(text(x + 44, top + 268, keys[side], fill=theme.text_2, font_size=46,
-                          font_family=FONT_MONO))
-    mid = WIDTH / 2
-    cy = top + card_h / 2
-    parts.append(el("path", d=f"M{num(mid - 34)} {num(cy)}h62m-22 -22 22 22-22 22",
-                    fill="none", stroke=theme.accent, stroke_width="7", stroke_linecap="round",
-                    stroke_linejoin="round"))
-    return document(w, h, "".join(parts), title=lc["alt"])

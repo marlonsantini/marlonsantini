@@ -1,4 +1,4 @@
-"""Regenerate the editorial art (header, PipocaClub, Views → Compose).
+"""Regenerate the editorial art (header and PipocaClub).
 
 Usage:
   python scripts/build_editorial.py           write assets/editorial/*.svg
@@ -25,9 +25,9 @@ def render() -> dict[str, str]:
     files: dict[str, str] = {}
     for theme in THEMES:
         files[f"header-{theme.name}.svg"] = art.header(theme)
+        files[f"header-{theme.name}-static.svg"] = art.header(theme, animated=False)
         for lang in content.LANGS:
             files[f"pipocaclub-{theme.name}-{lang}.svg"] = art.feature(theme, lang)
-            files[f"views-to-compose-{theme.name}-{lang}.svg"] = art.compare(theme, lang)
     return files
 
 

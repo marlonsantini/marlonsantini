@@ -5,7 +5,6 @@ each block so they can be re-checked when something changes:
 
 - Title and stack: fingerfire.com.br/marlon and the public résumé PDFs.
 - PipocaClub: fingerfire.com.br/projetos/pipocaclub (case study of 2.1.4).
-- ValoGuide / OverGuide: the public repositories on GitHub.
 
 The README files carry the full text. Images repeat only short labels, so the
 page still makes sense with images turned off.
@@ -19,55 +18,30 @@ NAME = "Marlon Santini"
 ROLE = "Senior Android Engineer"
 STACK = ("Kotlin", "Jetpack Compose", "Kotlin Multiplatform")
 
+# The header shows only the name next to the fingerprint flame; role and stack
+# are real text in the README, so they survive with images off and are read
+# once by screen readers. The README alt text describes the illustration.
 HEADER = {
-    "en": {
-        "alt": "Marlon Santini, Senior Android Engineer. Kotlin, Jetpack Compose and Kotlin Multiplatform.",
-    },
-    "pt-BR": {
-        "alt": "Marlon Santini, Senior Android Engineer. Kotlin, Jetpack Compose e Kotlin Multiplatform.",
-    },
+    "title": NAME,
+    "desc": "A fingerprint whose ridges rise into a flame, the FingerFire mark.",
+    "en": {"alt": "Illustration: the name Marlon Santini beside a fingerprint whose ridges rise into a flame."},
+    "pt-BR": {"alt": "Ilustração: o nome Marlon Santini ao lado de uma digital cujos sulcos sobem como uma chama."},
 }
 
-# The feature art shows the user's problem, not the app UI: no screenshots,
-# no show names, no rating scale that could go stale.
+# The feature art answers the question asked in the README text: which episode
+# is next. No screenshots, show names or ratings that could go stale.
 FEATURE = {
     "en": {
-        "kicker": "PIPOCACLUB",
-        "question": "Where did I stop?",
-        "season": "Season 2",
-        "next": "next",
-        "seen": "5 watched · 5 to go",
-        "alt": (
-            "PipocaClub illustration: the question “Where did I stop?” over a row of ten "
-            "episodes of season 2. Five are watched, episode 6 is marked as next."
-        ),
+        "kicker": "UP NEXT",
+        "episode": "S2 E6",
+        "progress": "5 of 10 watched",
+        "alt": "Illustration: up next, season 2 episode 6. Five of ten episodes are watched.",
     },
     "pt-BR": {
-        "kicker": "PIPOCACLUB",
-        "question": "Onde eu parei?",
-        "season": "Temporada 2",
-        "next": "próximo",
-        "seen": "5 vistos · faltam 5",
-        "alt": (
-            "Ilustração do PipocaClub: a pergunta “Onde eu parei?” sobre uma fileira com dez "
-            "episódios da temporada 2. Cinco foram vistos e o episódio 6 aparece como próximo."
-        ),
-    },
-}
-
-# Identifiers are code, so they are not translated. Only the labels are.
-COMPARE = {
-    "left": {"repo": "OverGuide", "items": ("Fragment", "RecyclerView.Adapter", "LiveData")},
-    "right": {"repo": "ValoGuide", "items": ("@Composable", "collectAsStateWithLifecycle", "StateFlow")},
-    "en": {
-        "left_tag": "Views",
-        "right_tag": "Compose · 2026",
-        "alt": "Two of my public repositories side by side: OverGuide, on Views with LiveData, and ValoGuide, on Compose since 2026 with StateFlow.",
-    },
-    "pt-BR": {
-        "left_tag": "Views",
-        "right_tag": "Compose · 2026",
-        "alt": "Dois repositórios públicos meus lado a lado: OverGuide, em Views com LiveData, e ValoGuide, em Compose desde 2026 com StateFlow.",
+        "kicker": "PRÓXIMO EPISÓDIO",
+        "episode": "T2 E6",
+        "progress": "5 de 10 vistos",
+        "alt": "Ilustração: próximo episódio, temporada 2, episódio 6. Cinco de dez episódios foram vistos.",
     },
 }
 
