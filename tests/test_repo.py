@@ -40,7 +40,8 @@ class WorkflowTest(unittest.TestCase):
         self.text = WORKFLOW.read_text(encoding="utf-8")
 
     def test_actions_pinned_to_full_sha(self):
-        uses = re.findall(r"uses:\s*([^\s#]+)", self.text)
+        texts = [p.read_text(encoding="utf-8") for p in (ROOT / ".github" / "workflows").glob("*.yml")]
+        uses = [u for t in texts for u in re.findall(r"uses:\s*([^\s#]+)", t)]
         self.assertTrue(uses)
         for u in uses:
             with self.subTest(uses=u):

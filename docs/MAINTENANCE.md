@@ -73,6 +73,22 @@ Os testes conferem o contraste de cada token de texto com o fundo do GitHub.
 - REST público (`/users/{login}/repos`, `/repos/{owner}/{repo}/languages`): funciona com qualquer token, inclusive sem token.
 - GraphQL `contributionCalendar`: a API exige autenticação. Com o token de instalação do Actions, a resposta é a visão pública do calendário. Isso ainda precisa ser confirmado na primeira execução real. Se o GitHub recusar a consulta, o job registra o aviso, mantém o último calendário válido e não pede permissões maiores.
 
+### Ensaio somente leitura no PR (`Profile data check`)
+
+O workflow `profile-data-check.yml` roda em pull requests que mexem em `scripts/`, `tests/` ou nos workflows, e também manualmente. Tem só `contents: read`, não envia artefato, não faz commit e termina conferindo que o checkout não mudou. Ele:
+
+1. roda os testes;
+2. busca o calendário pelo GraphQL com o `GITHUB_TOKEN` e o `restrictedContributionsCount` da mesma janela;
+3. lê a página pública `https://github.com/users/<login>/contributions`, a mesma que um visitante sem login vê, e compara dia a dia;
+4. renderiza os SVGs numa pasta temporária e valida;
+5. escreve o resultado no resumo do job.
+
+Se o GraphQL recusar o token do workflow, o job falha com a mensagem e nada é gravado. A decisão de usar outra fonte ou outra permissão fica com o dono do perfil; o workflow nunca amplia permissões sozinho. A página pública serve só para conferência; os gráficos publicados vêm da API.
+
+### Contribuições privadas
+
+O calendário público deste perfil inclui contribuições privadas exibidas de forma anônima (opção “Private contributions” ligada no perfil). Em 17/12/2026, um visitante sem login via 815 contribuições no último ano, e 592 delas nos últimos 90 dias, período em que a API de eventos públicos não registra nenhum push. O gerador reproduz só essa agregação diária. Não busca nomes, repositórios ou detalhes privados. Se a opção for desligada, os números caem para os públicos na execução seguinte.
+
 ### Janela do calendário
 
 São 52 semanas completas, de domingo a sábado, terminando no último sábado encerrado (UTC). O dia corrente nunca entra, então duas execuções na mesma semana com os mesmos dados geram bytes idênticos e nenhum commit. O número exibido é o de contribuições visíveis no calendário, como o GitHub conta: commits, pull requests, issues e revisões. Não são só commits.

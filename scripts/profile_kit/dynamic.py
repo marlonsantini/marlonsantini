@@ -73,7 +73,8 @@ _TEXT = {
     "en": {
         "heading": "## GitHub activity",
         "note": ("Contributions visible on my public GitHub calendar: commits, pull requests, issues "
-                 "and reviews counted by GitHub, not commits alone. Updated daily from the official API."),
+                 "and reviews counted by GitHub, not commits alone. Most of my work is in private "
+                 "repositories, which GitHub shows only as anonymous counts. Updated daily from the official API."),
         "more": "Flat calendar and languages in public code",
         "view_3d": "3D view, summarized below",
         "view_2d": "flat view",
@@ -83,7 +84,9 @@ _TEXT = {
     "pt-BR": {
         "heading": "## Atividade no GitHub",
         "note": ("Contribuições visíveis no meu calendário público do GitHub: commits, pull requests, issues "
-                 "e revisões contados pelo GitHub, não só commits. Atualizado diariamente pela API oficial."),
+                 "e revisões contados pelo GitHub, não só commits. A maior parte do meu trabalho está em "
+                 "repositórios privados, que o GitHub mostra só como contagem anônima. Atualizado diariamente "
+                 "pela API oficial."),
         "more": "Calendário plano e linguagens no código público",
         "view_3d": "vista 3D, resumida abaixo",
         "view_2d": "vista plana",
