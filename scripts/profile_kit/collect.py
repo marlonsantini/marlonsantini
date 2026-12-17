@@ -152,32 +152,6 @@ def collect_calendar(gh: GitHub, login: str, today: dt.date) -> Calendar:
     return calendar
 
 
-RESTRICTED_QUERY = """
-query($login: String!, $from: DateTime!, $to: DateTime!) {
-  user(login: $login) {
-    contributionsCollection(from: $from, to: $to) { restrictedContributionsCount }
-  }
-}
-""".strip()
-
-
-def restricted_count(gh: GitHub, login: str, today: dt.date) -> int:
-    """How many contributions in the window come from private work, shown anonymously."""
-    start, end = window_for(today)
-    data = gh.graphql(RESTRICTED_QUERY, {
-        "login": login,
-        "from": f"{start.isoformat()}T00:00:00Z",
-        "to": f"{end.isoformat()}T23:59:59Z",
-    })
-    try:
-        value = data["user"]["contributionsCollection"]["restrictedContributionsCount"]
-    except (KeyError, TypeError):
-        raise DataError("restrictedContributionsCount missing") from None
-    if not isinstance(value, int) or value < 0:
-        raise DataError("invalid restrictedContributionsCount")
-    return value
-
-
 def _next_link(headers: dict) -> str | None:
     link = headers.get("link", "")
     for part in link.split(","):

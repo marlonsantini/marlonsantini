@@ -35,7 +35,7 @@ from pathlib import Path
 
 from profile_kit import dynamic
 from profile_kit import public_calendar
-from profile_kit.collect import CollectError, GitHub, collect_calendar, collect_languages, restricted_count
+from profile_kit.collect import CollectError, GitHub, collect_calendar, collect_languages
 from profile_kit.data import DataError, calendar_from_json, calendar_to_json, languages_from_json, languages_to_json
 from profile_kit.validate import svg_problems
 
@@ -128,11 +128,6 @@ def cmd_verify(args) -> int:
         cal = collect_calendar(gh, args.login, today)
         lines.append(f"- API calendar: {cal.start} to {cal.end}, {cal.total} contributions on "
                      f"{sum(1 for d in cal.days if d.count)} days (GraphQL, workflow token).")
-        try:
-            restricted = restricted_count(gh, args.login, today)
-            lines.append(f"- Private contributions shown anonymously in that window (restrictedContributionsCount): {restricted}.")
-        except (CollectError, DataError) as err:
-            lines.append(f"- restrictedContributionsCount unavailable: {err}")
         bad = [n for n, body in dynamic.calendar_files(cal).items() if svg_problems(body)]
         lines.append(f"- Rendered calendar SVGs: {'all valid' if not bad else 'INVALID: ' + ', '.join(bad)}.")
         code |= 1 if bad else 0

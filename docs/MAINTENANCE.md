@@ -78,7 +78,7 @@ Os testes conferem o contraste de cada token de texto com o fundo do GitHub.
 O workflow `profile-data-check.yml` roda em pull requests que mexem em `scripts/`, `tests/` ou nos workflows, e também manualmente. Tem só `contents: read`, não envia artefato, não faz commit e termina conferindo que o checkout não mudou. Ele:
 
 1. roda os testes;
-2. busca o calendário pelo GraphQL com o `GITHUB_TOKEN` e o `restrictedContributionsCount` da mesma janela;
+2. busca o calendário pelo GraphQL com o `GITHUB_TOKEN`;
 3. lê a página pública `https://github.com/users/<login>/contributions`, a mesma que um visitante sem login vê, e compara dia a dia;
 4. renderiza os SVGs numa pasta temporária e valida;
 5. escreve o resultado no resumo do job.
@@ -87,7 +87,9 @@ Se o GraphQL recusar o token do workflow, o job falha com a mensagem e nada é g
 
 ### Contribuições privadas
 
-O calendário público deste perfil inclui contribuições privadas exibidas de forma anônima (opção “Private contributions” ligada no perfil). Em 17/12/2026, um visitante sem login via 815 contribuições no último ano, e 592 delas nos últimos 90 dias, período em que a API de eventos públicos não registra nenhum push. O gerador reproduz só essa agregação diária. Não busca nomes, repositórios ou detalhes privados. Se a opção for desligada, os números caem para os públicos na execução seguinte.
+O gerador usa só a agregação diária que o próprio GitHub publica no calendário do perfil. Se a opção “Private contributions” estiver ligada nas configurações, essa agregação já inclui contribuições privadas como contagem anônima; se estiver desligada, não inclui. O gerador não tenta separar públicas de privadas, não estima uma a partir da outra e não busca nomes, repositórios ou detalhes privados.
+
+A API de eventos públicos (`/users/<login>/events/public`) **não** serve para isso. Ela cobre só eventos públicos dos últimos 90 dias, no máximo 300 eventos (3 páginas), sem garantia de que todo evento apareça e com atraso de minutos a horas. Também não corresponde às regras de contagem do calendário: commits feitos por outra pessoa, commits fora da branch padrão e repositórios bifurcados seguem regras próprias.
 
 ### Janela do calendário
 
