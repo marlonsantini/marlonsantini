@@ -1,0 +1,23 @@
+{
+ "bytes": [
+  [
+   "Kotlin",
+   236298
+  ],
+  [
+   "JavaScript",
+   8538
+  ],
+  [
+   "EJS",
+   94
+  ]
+ ],
+ "excluded": [
+  "marlonsantini (profile repository)"
+ ],
+ "kind": "public-languages",
+ "repo_count": 9,
+ "source": "GitHub REST API, /users/{user}/repos and /repos/{owner}/{repo}/languages",
+ "synthetic": false
+}

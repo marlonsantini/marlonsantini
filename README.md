@@ -51,6 +51,37 @@ In this Overwatch guide, a Fragment observes LiveData from the ViewModel. The co
 - **Profile automation.** Python scripts generate the artwork. The workflow separates data collection from publishing. [Workflow](.github/workflows/profile-data.yml) · [Tests](tests)
 
 <!-- activity:start -->
+## GitHub activity
+
+From Dec 14, 2025 to Dec 12, 2026: 752 contributions visible on the calendar, on 80 of 364 days; busiest day Oct 27, 2026 with 54; longest run of active days: 12.
+
+<sub>Counted by GitHub: commits, pull requests, issues and reviews. Updated daily.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-3d-dark-en.svg">
+  <img src="assets/dynamic/contributions-3d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, 3D view: Dec 14, 2025 – Dec 12, 2026.">
+</picture>
+
+<sub>Full-size chart: [dark theme](assets/dynamic/contributions-3d-dark-en.svg) · [light theme](assets/dynamic/contributions-3d-light-en.svg)</sub>
+
+<details>
+<summary>How it is counted, flat calendar and languages</summary>
+
+<sub>The total covers everything my public GitHub calendar shows, not commits alone. The period is 52 complete weeks, Sunday to Saturday, so it can differ from GitHub's last-year figure. When private contributions are enabled in the profile settings, GitHub includes them as anonymous counts. The data comes from GitHub's official API.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-2d-dark-en.svg">
+  <img src="assets/dynamic/contributions-2d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, flat view: Dec 14, 2025 – Dec 12, 2026.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/languages-dark-en.svg">
+  <img src="assets/dynamic/languages-light-en.svg" width="100%" alt="Languages in my public repositories, by bytes of code">
+</picture>
+
+<sub>Bytes of code in my own public repositories as reported by GitHub. It describes public code, not experience or time spent.</sub>
+
+</details>
 <!-- activity:end -->
 
 ## Contact

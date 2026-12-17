@@ -51,6 +51,37 @@ Neste guia de Overwatch, um Fragment observa o LiveData do ViewModel. O código 
 - **Automação do perfil.** Scripts em Python geram as artes. O workflow separa a coleta de dados da publicação. [Workflow](.github/workflows/profile-data.yml) · [Testes](tests)
 
 <!-- activity:start -->
+## Atividade no GitHub
+
+De 14 dez 2025 a 12 dez 2026: 752 contribuições visíveis no calendário, em 80 de 364 dias; dia mais ativo em 27 out 2026, com 54; maior sequência de dias com atividade: 12.
+
+<sub>Contadas pelo GitHub: commits, pull requests, issues e revisões. Atualizadas diariamente.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-3d-dark-pt-BR.svg">
+  <img src="assets/dynamic/contributions-3d-light-pt-BR.svg" width="100%" alt="Contribuições visíveis no meu calendário do GitHub, vista 3D: 14 dez 2025 – 12 dez 2026.">
+</picture>
+
+<sub>Gráfico em tamanho original: [tema escuro](assets/dynamic/contributions-3d-dark-pt-BR.svg) · [tema claro](assets/dynamic/contributions-3d-light-pt-BR.svg)</sub>
+
+<details>
+<summary>Como é contado, calendário plano e linguagens</summary>
+
+<sub>O total cobre tudo o que o meu calendário público do GitHub mostra, não só commits. O período tem 52 semanas completas, de domingo a sábado, por isso pode diferir do número do último ano mostrado pelo GitHub. Quando as contribuições privadas estão ativadas nas configurações do perfil, o GitHub as inclui como contagem anônima. Os dados vêm da API oficial do GitHub.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-2d-dark-pt-BR.svg">
+  <img src="assets/dynamic/contributions-2d-light-pt-BR.svg" width="100%" alt="Contribuições visíveis no meu calendário do GitHub, vista plana: 14 dez 2025 – 12 dez 2026.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/languages-dark-pt-BR.svg">
+  <img src="assets/dynamic/languages-light-pt-BR.svg" width="100%" alt="Linguagens nos meus repositórios públicos, por bytes de código">
+</picture>
+
+<sub>Bytes de código nos meus repositórios públicos próprios, como o GitHub informa. Descreve código público, não experiência nem tempo de trabalho.</sub>
+
+</details>
 <!-- activity:end -->
 
 ## Contato
