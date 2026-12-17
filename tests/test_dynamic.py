@@ -11,8 +11,14 @@ from profile_kit.data import DataError, calendar_to_json, languages_from_json, l
 
 
 def fake_repo(tmp: Path) -> Path:
+    """The READMEs as they were before the first real run: same text, empty activity block.
+
+    The real READMEs carry the published block once the workflow has run, so tests that
+    describe the first activation must not depend on the repository's current state.
+    """
     for rel in dynamic.READMES.values():
-        shutil.copy(ROOT / rel, tmp / rel.name)
+        md = (ROOT / rel).read_text(encoding="utf-8")
+        (tmp / rel.name).write_text(dynamic.inject(md, ""), encoding="utf-8", newline="\n")
     return tmp
 
 
@@ -101,6 +107,21 @@ class ApplyTest(unittest.TestCase):
         for rel in dynamic.READMES.values():
             text = (self.root / rel).read_text(encoding="utf-8")
             self.assertIn(f"{dynamic.START}\n{dynamic.END}", text)
+
+    def test_published_state_is_a_fixed_point(self):
+        """Re-applying the data already in assets/dynamic changes nothing (daily idempotence)."""
+        published = ROOT / dynamic.DYNAMIC_DIR
+        if not (published / dynamic.CALENDAR_JSON).exists():
+            self.skipTest("no published data yet")
+        for rel in dynamic.READMES.values():
+            shutil.copy(ROOT / rel, self.root / rel.name)
+        shutil.copytree(published, self.root / dynamic.DYNAMIC_DIR)
+        staging = stage(self.root)
+        for name in (dynamic.CALENDAR_JSON, dynamic.LANGUAGES_JSON):
+            shutil.copy(published / name, staging / name)
+        before = snapshot(self.root)
+        self.assertEqual(self.apply(staging), [])
+        self.assertEqual(snapshot(self.root), before)
 
 
 class BlockTest(unittest.TestCase):
