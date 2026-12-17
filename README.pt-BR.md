@@ -1,63 +1,60 @@
 <p align="right"><a href="README.md">English</a> · <strong>Português (Brasil)</strong></p>
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/editorial/header-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/editorial/header-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/header-dark.svg">
-  <img src="assets/editorial/header-light.svg" width="100%" alt="Marlon Santini, Senior Android Engineer. Kotlin, Jetpack Compose e Kotlin Multiplatform.">
+  <img src="assets/editorial/header-light.svg" width="100%" alt="Ilustração: o nome Marlon Santini ao lado de uma digital cujos sulcos sobem como uma chama.">
 </picture>
 
-Sou Marlon Santini, Senior Android Engineer, em Recife. Trabalho com Android desde 2012, hoje em Kotlin e Jetpack Compose. Na FingerFire, onde desenvolvo produtos próprios, faço o PipocaClub: um app para quem quer lembrar onde parou numa série e organizar o que vai assistir depois.
+Sou Marlon Santini, **engenheiro Android sênior** em Recife. Desenvolvo apps Android desde 2012. Na FingerFire, criei o PipocaClub e hoje trabalho nele com **Kotlin, Jetpack Compose e Kotlin Multiplatform**.
 
 **[Portfólio](https://fingerfire.com.br/marlon)** · **[Currículo (PDF)](https://fingerfire.com.br/cv/marlon-santini-curriculo.pdf)** · **[LinkedIn](https://www.linkedin.com/in/marlonsantini/)**
 
 ## PipocaClub
 
-**Três séries pela metade: qual episódio vem agora?** O PipocaClub guarda a lista do que você quer ver e acompanha cada série episódio a episódio: o próximo, quantos você já viu e quantos faltam. Ele avisa quando sai episódio novo, e dá para seguir amigos.
+Está acompanhando três séries ao mesmo tempo? O PipocaClub mostra qual episódio vem a seguir e avisa quando sai um novo.
+
+**[Google Play](https://play.google.com/store/apps/details?id=br.com.fingerfire.pipocaclub.android)** · **[Web](https://pipocaclub.com.br/)** · **[Estudo de caso](https://fingerfire.com.br/projetos/pipocaclub)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/pipocaclub-dark-pt-BR.svg">
-  <img src="assets/editorial/pipocaclub-light-pt-BR.svg" width="100%" alt="Ilustração do PipocaClub: a pergunta “Onde eu parei?” sobre uma fileira com dez episódios da temporada 2. Cinco foram vistos e o episódio 6 aparece como próximo.">
+  <img src="assets/editorial/pipocaclub-light-pt-BR.svg" width="100%" alt="Ilustração: próximo episódio, temporada 2, episódio 6. Cinco de dez episódios foram vistos.">
 </picture>
 
-- **A decisão de KMP.** Um módulo Kotlin Multiplatform guarda só o que é de fato compartilhado: modelos de dados, o cliente HTTP em Ktor, cache e contratos de repositório. A interface continua nativa, em Jetpack Compose com Material 3.
-- **O que isso rende.** A camada de dados já compila para alvos Android e iOS, e a interface Android não precisa se dobrar a uma camada de telas compartilhada. As telas leem de um cache reativo em Room sobre o Firestore e acompanham as mudanças sozinhas.
-- **O que está publicado hoje.** O app na Google Play é Android. Os alvos iOS são alvos de compilação, não um app lançado. A versão web, em pipocaclub.com.br, tem implementação própria em JavaScript e compartilha a conta, não o código Kotlin.
+**Arquitetura.** Uso Kotlin Multiplatform para modelos de dados, comunicação com a API via Ktor, cache e contratos de repositório. No Android, a interface em Compose lê os dados do Room, que funciona como cache local dos dados do Firestore. [Notas de arquitetura](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
 
-**[Google Play](https://play.google.com/store/apps/details?id=br.com.fingerfire.pipocaclub.android)** · **[pipocaclub.com.br](https://pipocaclub.com.br/)** · **[Estudo de caso](https://fingerfire.com.br/projetos/pipocaclub)**
+## Código em destaque
 
-## Código selecionado
+### [ValoGuide](https://github.com/marlonsantini/ValoGuide)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/views-to-compose-dark-pt-BR.svg">
-  <img src="assets/editorial/views-to-compose-light-pt-BR.svg" width="100%" alt="Dois repositórios públicos meus lado a lado: OverGuide, em Views com LiveData, e ValoGuide, em Compose desde 2026 com StateFlow.">
-</picture>
+Em 2026, migrei este guia de Valorant de Views para Compose. Toque duas vezes na mesma função e o filtro é removido. O ViewModel guarda a função selecionada e o estado da tela calcula quais agentes exibir a partir da lista completa.
 
-### [ValoGuide](https://github.com/marlonsantini/ValoGuide): de Views para Compose
+- **2023:** Fragments, ViewBinding e LiveData.
+- **2026:** Compose e StateFlow.
+- **O que permaneceu:** MVVM, Koin e a separação dos repositórios.
 
-Guia de Valorant com agentes, mapas e armas, feito sobre a API pública do Valorant. Não está na Google Play.
+[Estado do filtro](https://github.com/marlonsantini/ValoGuide/blob/717ab331f7ba843119dc5c2960b5043d5a0d7f44/app/src/main/java/fingerfire/com/valoguide/features/agents/ui/viewstate/AgentViewState.kt) · [ViewModel](https://github.com/marlonsantini/ValoGuide/blob/717ab331f7ba843119dc5c2960b5043d5a0d7f44/app/src/main/java/fingerfire/com/valoguide/features/agents/ui/AgentViewModel.kt) · [Migração](https://github.com/marlonsantini/ValoGuide/commit/e2cc9ef98581e691d807950aa2a651a2a6bc2e41)
 
-- **Decisão.** Em 2026 migrei a interface de Fragments, adapters de RecyclerView e ViewBinding para Jetpack Compose. MVVM, Koin e os repositórios ficaram; `LiveData` virou `StateFlow`.
-- **Prova.** O filtro por função é uma propriedade derivada do estado imutável da tela, e o composable só desenha: [`AgentViewState.kt`](https://github.com/marlonsantini/ValoGuide/blob/717ab331f7ba843119dc5c2960b5043d5a0d7f44/app/src/main/java/fingerfire/com/valoguide/features/agents/ui/viewstate/AgentViewState.kt) · [commit da migração](https://github.com/marlonsantini/ValoGuide/commit/e2cc9ef98581e691d807950aa2a651a2a6bc2e41)
+### [OverGuide](https://github.com/marlonsantini/OverGuide)
 
-### [OverGuide](https://github.com/marlonsantini/OverGuide): a base em Views
+Neste guia de Overwatch, um Fragment observa o LiveData do ViewModel. O código mostra como a lista de heróis e as falhas de requisição chegam à tela.
 
-Guia de Overwatch com heróis, mapas e notas de atualização. Também não está na Google Play.
+[ViewModel](https://github.com/marlonsantini/OverGuide/blob/2a5291dab9e494aa8cbe0eda3c54d0b4463a334b/app/src/main/java/fingerfire/com/overguide/features/heroes/ui/HeroesViewModel.kt) · [Estado da tela](https://github.com/marlonsantini/OverGuide/blob/2a5291dab9e494aa8cbe0eda3c54d0b4463a334b/app/src/main/java/fingerfire/com/overguide/features/heroes/ui/viewstate/HeroesViewState.kt)
 
-- **Decisão.** Os mesmos pacotes por funcionalidade (`data`, `di`, `ui`) e Koin, ainda com Fragments, adapters e `LiveData`.
-- **Prova.** Compare [`HeroesViewModel.kt`](https://github.com/marlonsantini/OverGuide/blob/2a5291dab9e494aa8cbe0eda3c54d0b4463a334b/app/src/main/java/fingerfire/com/overguide/features/heroes/ui/HeroesViewModel.kt) com [`AgentViewModel.kt`](https://github.com/marlonsantini/ValoGuide/blob/717ab331f7ba843119dc5c2960b5043d5a0d7f44/app/src/main/java/fingerfire/com/valoguide/features/agents/ui/AgentViewModel.kt): a chamada ao repositório é a mesma; muda só o caminho do estado até a tela.
-
-**Laboratório:** [Guilda do Código](https://fingerfire.com.br/projetos/guilda-do-codigo), experimental. Um painel local que transforma tarefas para agentes de IA em branches e pull requests, com prévia e confirmação antes de cada execução.
+**Laboratório:** [Guilda do Código](https://fingerfire.com.br/projetos/guilda-do-codigo), um painel local experimental que transforma tarefas para agentes de IA em branches e pull requests.
 
 ## Como trabalho
 
-- **Testes onde o erro custa mais.** O PipocaClub tem testes na JVM para migrações do banco local, troca de conta e sincronização de status, e as regras de segurança do Firestore rodam no emulador antes de cada publicação. [Notas de arquitetura](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
-- **Publicação com portões.** O GitHub Actions roda os testes unitários, um gate de lint e o build de release com R8; o Fastlane publica na Google Play; o Crashlytics acompanha o app em produção. [Notas de arquitetura](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
-- **Menor privilégio, mesmo resultado a cada execução.** Este perfil é desenhado por scripts Python pequenos e testados. O job diário coleta com um token só de leitura; uma etapa separada grava apenas uma lista fechada de arquivos, e cada action fica fixada num commit. [Workflow](.github/workflows/profile-data.yml) · [testes](tests)
+- **Integridade dos dados.** No PipocaClub, testo migrações do banco, troca de conta e sincronização do progresso. [Notas sobre testes](https://fingerfire.com.br/projetos/pipocaclub#arquitetura)
+- **Antes de publicar.** Verifico os testes automatizados, o lint e a compilação de release com R8 antes de publicar com Fastlane.
+- **Automação do perfil.** Scripts em Python geram as artes. O workflow separa a coleta de dados da publicação. [Workflow](.github/workflows/profile-data.yml) · [Testes](tests)
 
 <!-- activity:start -->
 <!-- activity:end -->
 
 ## Contato
 
-**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Página profissional](https://fingerfire.com.br/marlon)** · **[Currículo (PDF, português)](https://fingerfire.com.br/cv/marlon-santini-curriculo.pdf)**
+**[LinkedIn](https://www.linkedin.com/in/marlonsantini/)** · **[Página profissional](https://fingerfire.com.br/marlon)**
 
-<sub>A arte e os gráficos são gerados neste repositório pelos [`scripts/`](scripts). Como atualizar: [docs/MAINTENANCE.md](docs/MAINTENANCE.md).</sub>
+<sub>As artes e os gráficos são gerados neste repositório pelos [`scripts/`](scripts). Como atualizar: [docs/MAINTENANCE.md](docs/MAINTENANCE.md).</sub>

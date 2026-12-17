@@ -73,8 +73,9 @@ _TEXT = {
     "en": {
         "heading": "## GitHub activity",
         "note": ("Contributions visible on my public GitHub calendar: commits, pull requests, issues "
-                 "and reviews counted by GitHub, not commits alone. When private contributions are enabled in the profile "
-                 "settings, GitHub includes them as anonymous counts. Updated daily from the official API."),
+                 "and reviews counted by GitHub, not commits alone. The period is 52 complete weeks, so the "
+                 "total can differ from GitHub's last-year figure. When private contributions are enabled in "
+                 "the profile settings, GitHub includes them as anonymous counts. Updated daily from the official API."),
         "more": "Flat calendar and languages in public code",
         "view_3d": "3D view, summarized below",
         "view_2d": "flat view",
@@ -84,7 +85,8 @@ _TEXT = {
     "pt-BR": {
         "heading": "## Atividade no GitHub",
         "note": ("Contribuições visíveis no meu calendário público do GitHub: commits, pull requests, issues "
-                 "e revisões contados pelo GitHub, não só commits. Quando as contribuições privadas estão ativadas "
+                 "e revisões contados pelo GitHub, não só commits. O período tem 52 semanas completas, por isso o total "
+                 "pode diferir do número do último ano mostrado pelo GitHub. Quando as contribuições privadas estão ativadas "
                  "nas configurações do perfil, o GitHub as inclui como contagem anônima. Atualizado "
                  "diariamente pela API oficial."),
         "more": "Calendário plano e linguagens no código público",
