@@ -46,13 +46,64 @@ class SvgSafetyTest(unittest.TestCase):
         self.assertTrue(svg_problems("<svg"))
         self.assertTrue(svg_problems('<svg xmlns="http://www.w3.org/2000/svg" width="5" height="10" viewBox="0 0 10 10"><title>t</title></svg>'))
 
-    def test_header_light_runs_once_and_starts_hidden(self):
+    def test_only_header_loops_and_respects_reduced_motion(self):
+        for name, svg in build_editorial.render().items():
+            if name in ("header-light.svg", "header-dark.svg"):
+                self.assertIn("sway 4s ease-in-out infinite", svg)
+                self.assertIn("flow 4s linear infinite", svg)
+                self.assertIn("prefers-reduced-motion:reduce", svg)
+                self.assertIn(".lt,.fire{animation:none}", svg)
+                self.assertIn("Marlon Santini", svg)
+                self.assertTrue(svg_problems(svg.replace("4s ease-in-out", "1s linear")))
+            else:
+                self.assertNotIn("infinite", svg)
+
+    def test_header_loop_is_seamless_four_seconds(self):
         header = build_editorial.render()["header-dark.svg"]
-        self.assertIn("stroke-dashoffset:14", header)          # static state: light hidden
-        self.assertIn(" 1 both", header)                        # one iteration
-        self.assertIn("prefers-reduced-motion:reduce", header)
-        self.assertNotIn("infinite", header)
-        self.assertIn("Marlon Santini", header)                 # name is real text from frame one
+        self.assertIn("0%,100%{transform:none}", header)                 # sway ends where it starts
+        self.assertIn("@keyframes flow{0%{stroke-dashoffset:25;opacity:0}", header)
+        self.assertIn("100%{stroke-dashoffset:-115;opacity:0}", header)  # light fades out, then restarts hidden
+        self.assertIn("stroke-dasharray:24 116", header)                  # 24+116 = 140 = the offset travelled
+        self.assertNotIn(" 1 both", header)                               # no single-pass animation left
+
+    def test_static_headers_have_no_animation(self):
+        rendered = build_editorial.render()
+        for name in ("header-dark-static.svg", "header-light-static.svg"):
+            with self.subTest(name=name):
+                svg = rendered[name]
+                self.assertNotIn("<style", svg)
+                self.assertNotIn("animation", svg)
+                self.assertNotIn("@keyframes", svg)
+                self.assertNotIn('class="lt"', svg)
+
+    def test_only_the_animated_headers_loop_among_committed_svgs(self):
+        looping = {"header-dark.svg", "header-light.svg"}
+        for path in sorted((ROOT / "assets").rglob("*.svg")):
+            with self.subTest(path=path.name):
+                svg = path.read_text(encoding="utf-8")
+                if path.name in looping:
+                    self.assertIn("infinite", svg)
+                    self.assertIn("prefers-reduced-motion:reduce", svg)
+                else:
+                    self.assertNotIn("infinite", svg)
+
+    def test_header_text_is_the_same_in_every_variant(self):
+        import re
+        rendered = build_editorial.render()
+        texts = {name: re.findall(r"<text[^>]*>(.*?)</text>", rendered[name])
+                 for name in ("header-dark.svg", "header-light.svg",
+                              "header-dark-static.svg", "header-light-static.svg")}
+        self.assertEqual(texts["header-dark.svg"], ["Marlon", "Santini"])
+        for name, found in texts.items():
+            with self.subTest(name=name):
+                self.assertEqual(found, ["Marlon", "Santini"])
+                self.assertIn("<title id=\"t\">Marlon Santini</title>", rendered[name])
+
+    def test_validator_rejects_other_looping_styles(self):
+        header = build_editorial.render()["header-dark.svg"]
+        self.assertEqual(svg_problems(header), [])
+        self.assertTrue(svg_problems(header.replace("flow 4s linear infinite", "flow 2s linear infinite")))
+        self.assertTrue(svg_problems(header.replace("@media (prefers-reduced-motion:reduce){.lt,.fire{animation:none}.lt{opacity:0}}", "")))
 
     def test_output_is_byte_stable(self):
         self.assertEqual(build_editorial.render(), build_editorial.render())
