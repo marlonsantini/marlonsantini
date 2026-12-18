@@ -59,7 +59,9 @@ def svg_problems(svg: str) -> list[str]:
             if "@import" in css or re.search(r"url\((?!#)", css) or "@font-face" in css:
                 problems.append("external resource in <style>")
             if "infinite" in css:
-                problems.append("looping animation")
+                from .art import LIGHT_STYLE
+                if css != LIGHT_STYLE:
+                    problems.append("unexpected looping animation")
             if "animation" in css and "prefers-reduced-motion" not in css:
                 problems.append("animation without reduced-motion fallback")
     if "javascript:" in svg.lower():

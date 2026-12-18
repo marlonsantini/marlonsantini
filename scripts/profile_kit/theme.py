@@ -37,7 +37,7 @@ class Theme:
     flame: str         # brand red, small doses
     accent: str        # brand orange, graphics and large type
     accent_text: str   # orange tuned for small text on this background
-    amber: str         # the light that travels once
+    amber: str         # amber accent
     levels: tuple[str, str, str, str, str]  # contribution levels 0..4
 
 
@@ -91,9 +91,6 @@ TYPE = {
     "micro": 20,
 }
 
-# Animation: one pass of light, no loop, no flashes.
-LIGHT_SECONDS = 2.6
-LIGHT_DELAY = 0.4
 
 
 def relative_luminance(hex_color: str) -> float:
