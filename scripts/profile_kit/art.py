@@ -1,143 +1,104 @@
-"""Editorial art: the header and the PipocaClub feature.
-
-Concept: a fingerprint that catches fire. Ridges nest around a core and pull
-upward into a flame tip. One amber light runs along three ridges once and
-leaves; the static drawing is complete without it.
-"""
+"""Editorial art for the FingerFire header and PipocaClub."""
 
 from __future__ import annotations
 
-import math
-
 from . import content
-from .svgkit import document, el, esc, num, smooth_d, text
-from .theme import FONT_MONO, FONT_SANS, LIGHT_DELAY, LIGHT_SECONDS, PAD, TYPE, WIDTH, Theme
+from .svgkit import document, el, num, text
+from .theme import FONT_MONO, FONT_SANS, PAD, TYPE, WIDTH, Theme
 
 
-def _rng(seed: int):
-    """Small deterministic generator (LCG) so ridge breaks never change between runs."""
-    # Mix the seed first: consecutive seeds would otherwise give nearly equal
-    # first values and every ridge would break at the same spot.
-    state = ((seed * 2654435761) ^ 0x9E3779B9) & 0xFFFFFFFF
-    for _ in range(3):
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-
-    def next_float() -> float:
-        nonlocal state
-        state = (1664525 * state + 1013904223) & 0xFFFFFFFF
-        return state / 0xFFFFFFFF
-
-    return next_float
-
-
-def _dash_pattern(seed: int) -> str:
-    """Long ridges with a few short gaps, like breaks in a real fingerprint."""
-    rand = _rng(seed)
-    parts: list[float] = []
-    total = 0.0
-    while total < 100:
-        dash = 18 + rand() * 34
-        gap = 1.2 + rand() * 2.6
-        parts += [dash, gap]
-        total += dash + gap
-    return " ".join(num(p) for p in parts)
-
-
-def _ridge_points(k: float, cx: float, tip_y: float, core_y: float, base_y: float, half_w: float):
-    """One closed ridge loop. k=1 is the outermost ridge, small k is near the core."""
-    top = core_y - (core_y - tip_y) * (k ** 0.55)
-    bottom = core_y + (base_y - core_y) * k
-    width = half_w * k
-    pts = []
-    steps = 44
-    for i in range(steps):
-        t = 2 * math.pi * i / steps
-        u = math.sin(t / 2)  # 0 at the tip, 1 at the bottom
-        y = top + (bottom - top) * (1 - math.cos(t)) / 2
-        wobble = 1 + 0.035 * math.sin(3 * t + k * 7)
-        x = width * math.sin(t) * (u ** 0.75) * wobble
-        # The flame leans slightly to the right toward the tip.
-        rise = max(0.0, (base_y - y) / (base_y - tip_y))
-        x += 26 * rise ** 2.4
-        pts.append((cx + x, y))
-    return pts
-
-
-def fingerprint_flame(theme: Theme, cx: float, tip_y: float, base_y: float, half_w: float,
-                      with_light: bool = True) -> str:
-    core_y = tip_y + (base_y - tip_y) * 0.62
-    ridges = 15
-    shapes: list[str] = []
-    lights: list[str] = []
-    light_ridges = {5: 0.0, 8: 0.32, 11: 0.64}
-    for i in range(ridges):
-        k = 1 - i / ridges * 0.9  # 1.0 → 0.1
-        pts = _ridge_points(k, cx, tip_y, core_y, base_y, half_w)
-        d = smooth_d(pts)
-        if i >= ridges - 2:
-            color, width = theme.accent, 4
-        elif i >= ridges - 6:
-            color, width = theme.ridge_2, 3.2
-        else:
-            color, width = theme.ridge, 3
-        shapes.append(
-            el(
-                "path",
-                d=d,
-                fill="none",
-                stroke=color,
-                stroke_width=num(width),
-                stroke_linecap="round",
-                pathLength="100",
-                stroke_dasharray=_dash_pattern(101 + i),
-            )
-        )
-        if with_light and i in light_ridges:
-            delay = LIGHT_DELAY + light_ridges[i]
-            lights.append(
-                el(
-                    "path",
-                    d=d,
-                    fill="none",
-                    stroke=theme.amber,
-                    stroke_width="5",
-                    stroke_linecap="round",
-                    pathLength="100",
-                    class_="lt",
-                    style=f"animation-delay:{num(delay)}s",
-                )
-            )
-    # Open arches under the loops, as in a real fingerprint.
-    arches = []
-    for j in range(5):
-        y = base_y + 12 + j * 12
-        w = half_w * (1.0 + j * 0.1)
-        d = (
-            f"M{num(cx - w)} {num(y + 18 + j * 3)}"
-            f"Q{num(cx + 6)} {num(y - 26)} {num(cx + w)} {num(y + 15 + j * 3)}"
-        )
-        arches.append(
-            el(
-                "path",
-                d=d,
-                fill="none",
-                stroke=theme.ridge,
-                stroke_width="3",
-                stroke_linecap="round",
-                pathLength="100",
-                stroke_dasharray=_dash_pattern(301 + j),
-            )
-        )
-    drawing = el("g", "".join(arches + shapes))
-    return drawing + el("g", "".join(lights)) if lights else drawing
+# Drawn in a 288-unit square. Each group follows a separate fingerprint arch.
+RIDGES = (
+    # Main tip
+    "M67 128 C48 78 127 19 177 7 Q171 17 176 23",
+    "M78 149 C46 97 100 48 151 23 Q167 14 167 23 L176 31",
+    "M78 126 C61 88 133 39 152 31 Q159 27 164 33 L175 40",
+    "M85 116 Q78 86 143 44 Q161 30 171 51",
+    "M93 103 C105 78 159 42 161 52 Q161 56 152 60 L124 76",
+    "M94 120 Q111 87 173 56",
+    # Long whorl sweeping left
+    "M79 180 C81 122 114 97 179 63",
+    "M86 177 C94 115 138 99 182 70",
+    "M94 171 Q105 122 161 92 Q168 88 172 100 L181 123 Q189 142 197 128",
+    "M102 173 Q115 126 152 108 Q162 100 166 114 Q178 153 199 140 Q206 135 203 127",
+    "M110 166 Q121 135 152 118 Q158 115 163 132",
+    "M130 141 Q141 127 149 131",
+    # Right fork
+    "M177 86 Q200 72 194 56 Q210 85 219 90",
+    "M183 92 L198 80 Q205 95 230 105",
+    "M188 99 Q193 88 203 97 L228 112",
+    "M191 113 Q188 101 200 106 Q227 114 249 140",
+    "M201 114 Q270 139 277 189",
+    "M193 128 Q190 117 203 123 Q255 146 265 180 Q278 218 243 244",
+    "M211 134 C258 159 286 231 195 260",
+    "M213 145 C262 171 264 238 197 251",
+    "M211 153 C250 175 250 228 223 235",
+    "M216 166 Q249 199 224 224",
+    "M218 181 Q235 203 223 213",
+    # Left fork
+    "M46 131 Q51 153 72 157",
+    "M39 137 Q49 164 71 165",
+    "M32 142 Q44 172 70 174",
+    "M25 149 Q38 181 75 184",
+    "M12 215 Q-2 181 19 158 L32 175",
+    "M19 209 Q8 191 20 172 L28 180",
+    "M27 194 Q23 183 37 188",
+    "M17 225 Q39 267 105 271",
+    "M26 224 C8 204 31 178 56 188 L84 201 Q85 241 122 264",
+    "M86 254 Q15 236 37 198 Q41 190 52 196 L77 207 Q78 236 103 258",
+    "M81 244 Q35 233 44 207 Q46 199 54 203 L70 212 Q71 230 81 244",
+    "M65 232 Q48 226 53 211 L63 217 L64 223",
+    # Asymmetric centre
+    "M78 187 Q105 192 116 169 Q130 123 184 154 Q194 162 208 147",
+    "M87 195 Q115 193 124 169 C134 135 190 158 171 169 Q164 173 148 166",
+    "M99 202 Q127 199 132 166 C137 151 155 154 165 162",
+    "M104 210 Q143 204 140 167",
+    "M111 218 Q154 212 148 174 Q179 187 188 165",
+    "M116 226 Q159 220 157 182 Q178 187 195 176 L209 182",
+    "M123 233 Q161 225 165 192 Q182 194 193 186 L211 194",
+    "M139 236 Q167 227 172 201 Q186 201 193 196 Q225 205 204 233",
+    "M157 237 Q182 223 180 210 C209 192 210 236 172 240",
+    "M172 231 Q183 225 187 214 Q200 211 187 226",
+    "M92 204 Q109 264 190 245 Q221 236 217 203",
+    "M100 235 Q134 270 203 249",
+    "M127 261 Q169 278 219 255",
+    "M117 270 Q221 298 272 218 L278 198",
+    "M130 279 Q227 299 268 236",
+)
 
 
 LIGHT_STYLE = (
-    ".lt{stroke-dasharray:14 186;stroke-dashoffset:14;"
-    f"animation:run {num(LIGHT_SECONDS)}s cubic-bezier(.2,.7,.2,1) 0s 1 both}}"
-    "@keyframes run{from{stroke-dashoffset:14}to{stroke-dashoffset:-100}}"
-    "@media (prefers-reduced-motion:reduce){.lt{animation:none}}"
+    ".fire{transform-box:fill-box;transform-origin:50% 95%;animation:sway 4s ease-in-out infinite}"
+    ".lt{stroke-dasharray:24 116;animation:flow 4s linear infinite}"
+    "@keyframes sway{0%,100%{transform:none}30%{transform:skewX(-2deg) scaleY(.965)}"
+    "65%{transform:skewX(1.8deg) scaleY(1.015)}}"
+    "@keyframes flow{0%{stroke-dashoffset:25;opacity:0}20%,65%{opacity:.9}"
+    "100%{stroke-dashoffset:-115;opacity:0}}"
+    "@media (prefers-reduced-motion:reduce){.lt,.fire{animation:none}.lt{opacity:0}}"
 )
+
+
+def fingerprint_flame(theme: Theme, with_light: bool = True) -> str:
+    """Red perimeter, orange shoulders and a golden fingerprint core."""
+    dark = theme.name == "dark"
+    colors = ("#fff18c", "#ffcb32", "#ff691f", "#ed3020", "#db2020") if dark else (
+        "#dc7500", "#e36400", "#ec4813", "#cf2215", "#ad1319")
+    stops = "".join(el("stop", offset=k, stop_color=color)
+                    for k, color in zip(("0", ".32", ".58", ".79", "1"), colors))
+    gradient = el("radialGradient", stops, id="heat", gradientUnits="userSpaceOnUse",
+                  cx=151, cy=195, r=135, gradientTransform="translate(0 34) scale(1 .8)")
+    lines = "".join(el("path", d=d) for d in RIDGES)
+    if with_light:
+        for i, d in enumerate(RIDGES):
+            if i % 3 == 1:
+                continue
+            delay = -((i * 31) % 40) / 10
+            lines += el("path", d=d, class_="lt", pathLength="100",
+                        stroke="#ffe28b" if dark else "#ffac19",
+                        style=f"animation-delay:{delay}s")
+    drawing = el("g", lines, class_="fire", fill="none", stroke="url(#heat)",
+                 stroke_width="4.5", stroke_linecap="round", stroke_linejoin="round")
+    return el("defs", gradient) + el("g", drawing, transform="translate(745 14) scale(1.1)")
 
 
 # Smallest type allowed in the editorial art. GitHub scales images to the
@@ -151,13 +112,13 @@ EPISODE_TYPE = 168
 def header(theme: Theme, animated: bool = True) -> str:
     """Name and the fingerprint flame. Role and stack live in the README text.
 
-    The static variant is the same drawing without the travelling light; the
+    The static variant is the same drawing without travelling light; the
     README serves it to readers who ask the system for reduced motion.
     """
     w, h = WIDTH, 340
     left = PAD + 8
     first, last = content.NAME.split(" ", 1)
-    flame = fingerprint_flame(theme, cx=900, tip_y=22, base_y=236, half_w=140, with_light=animated)
+    flame = fingerprint_flame(theme, with_light=animated)
     body = [
         flame,
         text(left, 150, first, fill=theme.text, font_size=128, font_weight="700",

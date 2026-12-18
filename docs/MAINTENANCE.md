@@ -8,8 +8,8 @@ Este repositório gera o perfil do GitHub com scripts Python pequenos, só com a
 | --- | --- |
 | `README.md`, `README.pt-BR.md` | Texto do perfil, escrito à mão. Entre `<!-- activity:start -->` e `<!-- activity:end -->` fica o bloco gerado. |
 | `scripts/profile_kit/content.py` | Textos curtos das imagens e textos alternativos, nos dois idiomas, com as fontes de cada fato. |
-| `scripts/profile_kit/theme.py` | Paleta, fontes de sistema, tamanhos e duração da animação. |
-| `scripts/profile_kit/art.py` | Desenho do cabeçalho (animado e estático, para movimento reduzido) e da peça do PipocaClub. Nenhum texto das artes fica abaixo de `MIN_TYPE` (58 unidades, cerca de 14 px numa tela de 360 px). |
+| `scripts/profile_kit/theme.py` | Paleta, fontes de sistema e tamanhos. |
+| `scripts/profile_kit/art.py` | Desenho do cabeçalho (loop de 4 segundos e estático, para movimento reduzido) e da peça do PipocaClub. Nenhum texto das artes fica abaixo de `MIN_TYPE` (58 unidades, cerca de 14 px numa tela de 360 px). |
 | `scripts/profile_kit/charts.py` | Calendário 3D, calendário plano, linguagens e o resumo em texto. |
 | `scripts/profile_kit/collect.py` | Leitura da API oficial do GitHub (somente leitura). |
 | `scripts/profile_kit/data.py` | Tipos, validação, janela de datas e resumo. |
