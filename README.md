@@ -53,13 +53,13 @@ In this Overwatch guide, a Fragment observes LiveData from the ViewModel. The co
 <!-- activity:start -->
 ## GitHub activity
 
-From Dec 21, 2025 to Dec 19, 2026: 1,607 contributions visible on the calendar, on 93 of 364 days; busiest day Dec 8, 2026 with 183; longest run of active days: 12.
+From Dec 28, 2025 to Dec 26, 2026: 1,607 contributions visible on the calendar, on 93 of 364 days; busiest day Dec 8, 2026 with 183; longest run of active days: 12.
 
 <sub>Counted by GitHub: commits, pull requests, issues and reviews. Updated daily.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-3d-dark-en.svg">
-  <img src="assets/dynamic/contributions-3d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, 3D view: Dec 21, 2025 – Dec 19, 2026.">
+  <img src="assets/dynamic/contributions-3d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, 3D view: Dec 28, 2025 – Dec 26, 2026.">
 </picture>
 
 <sub>Full-size chart: [dark theme](assets/dynamic/contributions-3d-dark-en.svg) · [light theme](assets/dynamic/contributions-3d-light-en.svg)</sub>
@@ -71,7 +71,7 @@ From Dec 21, 2025 to Dec 19, 2026: 1,607 contributions visible on the calendar, 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dynamic/contributions-2d-dark-en.svg">
-  <img src="assets/dynamic/contributions-2d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, flat view: Dec 21, 2025 – Dec 19, 2026.">
+  <img src="assets/dynamic/contributions-2d-light-en.svg" width="100%" alt="Contributions visible on my GitHub calendar, flat view: Dec 28, 2025 – Dec 26, 2026.">
 </picture>
 
 <picture>
